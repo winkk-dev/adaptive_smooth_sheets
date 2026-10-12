@@ -4,6 +4,10 @@ This is a deliberately small Flutter app that demonstrates the package's
 public API with ordinary Material widgets. It does not copy the internal Winkk
 `BaseModal`, tab, or Reactive Forms abstractions.
 
+This example uses hotfix version 0.1.1 with Smooth Sheets pinned to `1.2.1`.
+It requires Flutter 3.41.0 or later and Dart 3.12.2 or later, and continues to
+use `package:flutter/material.dart`.
+
 Run it from this directory:
 
 ```sh

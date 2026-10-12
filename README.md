@@ -19,8 +19,17 @@ configured breakpoint, without recreating its page, form, or scroll state.
 
 ## Install
 
+Version 0.1.1 requires **Flutter 3.41.0 or later** and **Dart 3.12.2 or later**.
+It keeps the existing `package:flutter/material.dart` integration and pins
+Smooth Sheets to exactly `1.2.1`. This hotfix preserves the public API of 0.1.0
+and requires no migration to `material_ui`.
+
+Existing applications can use `adaptive_smooth_sheets: ^0.1.1` to receive
+0.1.x updates while staying below 0.2.0. Run `flutter pub get` after changing
+the dependency, then check the application.
+
 ```sh
-flutter pub add adaptive_smooth_sheets
+flutter pub add "adaptive_smooth_sheets:^0.1.1"
 ```
 
 Then import the package's single public entry point:

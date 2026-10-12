@@ -7,7 +7,7 @@ packages:
       path: ".."
       relative: true
     source: path
-    version: "0.1.0"
+    version: "0.1.1"
   async:
     dependency: transitive
     description:
@@ -134,10 +134,10 @@ packages:
     dependency: transitive
     description:
       name: navigator_resizable
-      sha256: "831350d4d44c6defbe06860944da1d9cbb4951ffe7cbc179cea7d049afa50622"
+      sha256: "689f591b70218e152c6496b41142d9058e6c9ba5581a4126a7db978a8239d2eb"
       url: "https://pub.dev"
     source: hosted
-    version: "3.0.3"
+    version: "3.1.0"
   path:
     dependency: transitive
     description:
@@ -155,10 +155,10 @@ packages:
     dependency: transitive
     description:
       name: smooth_sheets
-      sha256: "22d9833621389219bf510f384f69d6afe091b16a9d8227f0845bd9af091871fa"
+      sha256: "28dd232c7922873c3a9c0f348b31114e1cac8414eeb7e5c0e25028ecd022443f"
       url: "https://pub.dev"
     source: hosted
-    version: "1.1.2"
+    version: "1.2.1"
   source_span:
     dependency: transitive
     description:
@@ -225,4 +225,4 @@ packages:
     version: "15.2.0"
 sdks:
   dart: ">=3.12.2 <4.0.0"
-  flutter: ">=3.35.1"
+  flutter: ">=3.41.0"

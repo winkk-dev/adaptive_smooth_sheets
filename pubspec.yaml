@@ -1,6 +1,6 @@
 name: adaptive_smooth_sheets
 description: Adaptive bottom-sheet and dialog presentation for Flutter, built on smooth_sheets with live window-size adaptation.
-version: 0.1.0
+version: 0.1.1
 #homepage:
 
 repository: https://github.com/winkk-dev/adaptive_smooth_sheets
@@ -20,12 +20,12 @@ screenshots:
 
 environment:
   sdk: ^3.12.2
-  flutter: ">=3.35.1"
+  flutter: ">=3.41.0"
 
 dependencies:
   flutter:
     sdk: flutter
-  smooth_sheets: ^1.1.2
+  smooth_sheets: 1.2.1
 
 dev_dependencies:
   flutter_test:
