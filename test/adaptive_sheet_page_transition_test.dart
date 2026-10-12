@@ -1,8 +1,8 @@
 import 'dart:async';
 
 import 'package:adaptive_smooth_sheets/adaptive_smooth_sheets.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
   test('theme uses platform pages on mobile and shared-axis in dialogs', () {

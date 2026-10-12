@@ -1,5 +1,5 @@
 import 'package:flutter/foundation.dart' show internal;
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:smooth_sheets/smooth_sheets.dart';
 
 import 'adaptive_sheet_presentation.dart';

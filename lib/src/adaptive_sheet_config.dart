@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:smooth_sheets/smooth_sheets.dart' show SheetPhysics;
 
 import 'adaptive_sheet_native_back_behavior.dart';

@@ -1,5 +1,5 @@
 import 'package:adaptive_smooth_sheets/adaptive_smooth_sheets.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Example-only modal chrome composed from public package primitives.
 ///

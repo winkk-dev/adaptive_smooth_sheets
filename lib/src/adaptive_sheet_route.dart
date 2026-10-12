@@ -3,8 +3,8 @@ import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:smooth_sheets/smooth_sheets.dart';
 
 import 'adaptive_sheet_config.dart';
@@ -12,8 +12,8 @@ import 'adaptive_sheet_native_back_behavior.dart';
 import 'adaptive_sheet_page.dart';
 import 'adaptive_sheet_page_transition.dart';
 import 'adaptive_sheet_presentation.dart';
-import 'adaptive_sheet_scroll_controller.dart';
 import 'adaptive_sheet_scope.dart';
+import 'adaptive_sheet_scroll_controller.dart';
 import 'adaptive_sheet_theme.dart';
 
 part 'adaptive_sheet_navigator.dart';

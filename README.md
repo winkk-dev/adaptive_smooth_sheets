@@ -19,17 +19,13 @@ configured breakpoint, without recreating its page, form, or scroll state.
 
 ## Install
 
-Version 0.1.1 requires **Flutter 3.41.0 or later** and **Dart 3.12.2 or later**.
-It keeps the existing `package:flutter/material.dart` integration and pins
-Smooth Sheets to exactly `1.2.1`. This hotfix preserves the public API of 0.1.0
-and requires no migration to `material_ui`.
-
-Existing applications can use `adaptive_smooth_sheets: ^0.1.1` to receive
-0.1.x updates while staying below 0.2.0. Run `flutter pub get` after changing
-the dependency, then check the application.
+Version 0.2.0 requires **Flutter 3.47.0 or later** and **Dart 3.13.0 or later**.
+It uses the standalone [`material_ui`](https://pub.dev/packages/material_ui)
+library for Material widgets, themes, and localizations.
 
 ```sh
-flutter pub add "adaptive_smooth_sheets:^0.1.1"
+flutter pub add adaptive_smooth_sheets
+flutter pub add material_ui
 ```
 
 Then import the package's single public entry point:
@@ -38,6 +34,42 @@ Then import the package's single public entry point:
 import 'package:adaptive_smooth_sheets/adaptive_smooth_sheets.dart';
 ```
 
+## Smooth Sheets version policy
+
+This package supports `smooth_sheets: '>=1.3.0 <1.4.0'`. Patch releases in the
+1.3.x series are allowed; 1.4.0 and later require a reviewed dependency update
+and a new release of this package. This avoids automatically accepting another
+minor release that changes Material types, as happened in Smooth Sheets 1.3.0.
+Patch releases still need compatibility checks; the version constraint does
+not guarantee that every future release is bug-free.
+
+## Migrating from 0.1.x to 0.2.0
+
+This is a breaking change for applications using `package:flutter/material.dart`.
+
+1. Update Flutter and Dart to the minimum versions above.
+2. Update `adaptive_smooth_sheets` to `^0.2.0` and add `material_ui: ^1.6.0`
+   to the application's dependencies.
+3. Replace Material imports with `package:material_ui/material_ui.dart` in the
+   application root, theme definitions, sheet content, and related tests.
+   Keep `package:flutter/widgets.dart` for design-independent Flutter widgets.
+4. Register `AdaptiveSheetThemeData` in `material_ui`'s `ThemeData.extensions`.
+   Its new `ThemeExtension` type cannot be registered in the legacy Flutter theme.
+5. If the app uses `GlobalMaterialLocalizations` or `GlobalCupertinoLocalizations`
+   from `flutter_localizations`, use `GlobalMaterialLocalizations.delegates`
+   from `material_ui` instead.
+
+Flutter's automated import migration is available with
+`dart fix --apply --code=migrate_design_widgets`. Check the resulting imports
+and dependencies, then run analysis and tests.
+
+Older third-party widget subtrees can use `MaterialUiCompatibilityBridge` inside
+the new `MaterialApp.builder`. This bridges themes and localizations, but does
+not convert incompatible public API types such as `ThemeExtension`.
+See [Flutter's migration guide](https://docs.flutter.dev/release/breaking-changes/material-ui-and-cupertino-ui)
+for the bridge setup and limitations. The package and example app use
+`material_ui` throughout and do not require a compatibility bridge.
+
 ## First adaptive modal
 
 Register optional application-wide defaults in `ThemeData.extensions`, then
@@ -45,7 +77,7 @@ open a modal with `showAdaptiveSheet`.
 
 ```dart
 import 'package:adaptive_smooth_sheets/adaptive_smooth_sheets.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class ExampleApp extends StatelessWidget {
   const ExampleApp({super.key});

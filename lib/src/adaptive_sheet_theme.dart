@@ -1,12 +1,12 @@
 import 'dart:ui' as ui;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:smooth_sheets/smooth_sheets.dart';
 
 import 'adaptive_sheet_native_back_behavior.dart';
 import 'adaptive_sheet_page_transition.dart';
 
-/// Flutter-only defaults for adaptive sheet routes and outer surfaces.
+/// Material UI defaults for adaptive sheet routes and outer surfaces.
 ///
 /// Add an instance to [ThemeData.extensions] to configure every adaptive
 /// sheet below that theme. Route-specific values from `AdaptiveSheetConfig`
@@ -265,11 +265,13 @@ class AdaptiveSheetThemeData extends ThemeExtension<AdaptiveSheetThemeData> {
       avoidKeyboardInset: t < 0.5 ? avoidKeyboardInset : other.avoidKeyboardInset,
       nativeBackBehavior: t < 0.5 ? nativeBackBehavior : other.nativeBackBehavior,
       openCloseTransitionDuration: Duration(
-        microseconds: ui.lerpDouble(
-          openCloseTransitionDuration.inMicroseconds,
-          other.openCloseTransitionDuration.inMicroseconds,
-          t,
-        )!.round(),
+        microseconds: ui
+            .lerpDouble(
+              openCloseTransitionDuration.inMicroseconds,
+              other.openCloseTransitionDuration.inMicroseconds,
+              t,
+            )!
+            .round(),
       ),
       openCloseTransitionCurve: t < 0.5 ? openCloseTransitionCurve : other.openCloseTransitionCurve,
       bottomSheetPageTransition: t < 0.5 ? bottomSheetPageTransition : other.bottomSheetPageTransition,

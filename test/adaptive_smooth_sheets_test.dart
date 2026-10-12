@@ -2,11 +2,38 @@ import 'dart:async';
 
 import 'package:adaptive_smooth_sheets/adaptive_smooth_sheets.dart';
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
+  testWidgets('sheet surfaces inherit the Material UI theme in both presentations', (tester) async {
+    _configureView(tester, size: const Size(500, 800));
+    final theme = ThemeData(
+      colorScheme: ColorScheme.fromSeed(seedColor: Colors.indigo).copyWith(surface: Colors.orange),
+    );
+    Material? surface;
+
+    await _pumpLauncher(
+      tester,
+      theme: theme,
+      builder: (context) {
+        surface = context.findAncestorWidgetOfExactType<Material>();
+        return const SizedBox(height: 200, child: Text('Themed content'));
+      },
+    );
+    await _openSheet(tester);
+
+    expect(surface, isNotNull);
+    expect(surface!.color, theme.colorScheme.surface);
+
+    tester.view.physicalSize = const Size(1200, 800);
+    await tester.pumpAndSettle();
+
+    expect(surface!.color, theme.colorScheme.surface);
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets(
     'open route adapts across the breakpoint without losing child state',
     (tester) async {

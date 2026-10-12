@@ -1,16 +1,17 @@
 # Adaptive Smooth Sheets example
 
 This is a deliberately small Flutter app that demonstrates the package's
-public API with ordinary Material widgets. It does not copy the internal Winkk
+public API with Material widgets from `material_ui`. It does not copy the internal Winkk
 `BaseModal`, tab, or Reactive Forms abstractions.
 
-This example uses hotfix version 0.1.1 with Smooth Sheets pinned to `1.2.1`.
-It requires Flutter 3.41.0 or later and Dart 3.12.2 or later, and continues to
-use `package:flutter/material.dart`.
+The example targets package version 0.2.0 and requires Flutter 3.47.0 or later
+and Dart 3.13.0 or later. Its app, themes, sheet content, and tests all use
+`package:material_ui/material_ui.dart`.
 
 Run it from this directory:
 
 ```sh
+flutter pub get
 flutter run
 ```
 
