@@ -15,6 +15,10 @@
 - Limit Smooth Sheets to `>=1.3.0 <1.4.0` because smooth_sheets version 1.3.0 introduced breaking changes in a minor release, which broke this package. By pinning the version, we allow patch updates while requiring us to check compatibility before accepting another minor release.
 - See the README migration guide before upgrading from 0.1.x.
 
+## 0.1.2
+
+- Fix an endless rebuild loop: an `AdaptiveSheetPopScope` notified the sheet navigator on every rebuild, so a widget that built the scope and had looked up the navigator with its own context rebuilt every frame. The scope now notifies only when `canPop` changes or when `onPopInvokedWithResult` switches between null and non-null.
+
 ## 0.1.1
 
 - Pin `smooth_sheets` to exactly `1.2.1` to prevent incompatible dependency updates from breaking existing applications.
