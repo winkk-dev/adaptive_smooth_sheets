@@ -62,10 +62,15 @@ class _AdaptiveSheetPopScopeState<T> extends State<AdaptiveSheetPopScope<T>> {
     super.didUpdateWidget(oldWidget);
     final registration = _registration;
     if (registration != null) {
+      // The sheet only reads canPop and whether a callback exists. Notifying on every rebuild would rebuild a widget
+      // that built this scope and looked the navigator up with its own context, and that rebuild would notify again.
+      final changed = oldWidget.canPop != widget.canPop || (oldWidget.onPopInvokedWithResult == null) != (widget.onPopInvokedWithResult == null);
       registration
         ..canPop = widget.canPop
         ..onPopInvokedWithResult = _effectiveCallback;
-      _sheetNavigator!._popScopeChanged();
+      if (changed) {
+        _sheetNavigator!._popScopeChanged();
+      }
     }
   }
 

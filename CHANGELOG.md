@@ -1,3 +1,7 @@
+## 0.1.2
+
+- Fix an endless rebuild loop: an `AdaptiveSheetPopScope` notified the sheet navigator on every rebuild, so a widget that built the scope and had looked up the navigator with its own context rebuilt every frame. The scope now notifies only when `canPop` changes or when `onPopInvokedWithResult` switches between null and non-null.
+
 ## 0.1.1
 
 - Pin `smooth_sheets` to exactly `1.2.1` to prevent incompatible dependency updates from breaking existing applications.
